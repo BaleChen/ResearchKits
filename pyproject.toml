@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=45", "wheel", "setuptools_scm[toml]>=6.2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "research-kits"
+version = "0.1.0"
+description = "A collection of research tools and utilities"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "ResearchKits"},
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+requires-python = ">=3.8"
+dependencies = [
+    "rich>=13.0.0",
+    "datasets>=2.0.0",
+]
+
+[project.scripts]
+research-kits = "research_kits.cli:main"
+hf-browser = "research_kits.hf_dataset_browser.cli:main"
+hfb = "research_kits.hf_dataset_browser.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/yourusername/research-kits"
+Repository = "https://github.com/yourusername/research-kits"
+Issues = "https://github.com/yourusername/research-kits/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["research_kits*"]
+
+[tool.setuptools.package-data]
+"*" = ["*.txt", "*.md", "*.json"]
